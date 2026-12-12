@@ -75,77 +75,6 @@
       transition: opacity 0.55s ease, transform 0.55s ease;
     }
 
-    /* Simulated Mobile Preview Frame on Desktop */
-    .mobile-frame-card {
-      max-width: 390px !important;
-      margin-left: auto !important;
-      margin-right: auto !important;
-      border: 8px solid #1C2523 !important;
-      border-radius: 34px !important;
-      background-color: #FAF9F6 !important;
-      box-shadow: 0 20px 50px rgba(28, 37, 35, 0.16) !important;
-      overflow-x: hidden !important;
-    }
-
-    .mobile-preview-active .desktop-nav-links {
-      display: none !important;
-    }
-
-    .mobile-preview-active .mobile-menu-trigger {
-      display: inline-flex !important;
-    }
-
-    .mobile-preview-active .hero-grid {
-      grid-template-columns: 1fr !important;
-      gap: 1.5rem !important;
-    }
-
-    .mobile-preview-active .why-grid {
-      grid-template-columns: 1fr !important;
-      gap: 1.25rem !important;
-    }
-
-    .mobile-preview-active .treatments-grid {
-      grid-template-columns: 1fr !important;
-    }
-
-    .mobile-preview-active .specialists-grid,
-    .mobile-preview-active .stories-grid,
-    .mobile-preview-active .booking-grid {
-      grid-template-columns: 1fr !important;
-    }
-
-    .mobile-preview-active .stats-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    }
-
-    .mobile-preview-active h1 {
-      font-size: 1.85rem !important;
-      line-height: 1.2 !important;
-    }
-
-    .mobile-preview-active h2 {
-      font-size: 1.45rem !important;
-      line-height: 1.25 !important;
-    }
-
-    .mobile-preview-active .single-line-heading {
-      font-size: 0.96rem !important;
-      line-height: 1.32 !important;
-      white-space: normal !important;
-      overflow: visible !important;
-      text-overflow: clip !important;
-    }
-
-    .mobile-preview-active .compact-box-text {
-      font-size: 0.8rem !important;
-      line-height: 1.4 !important;
-      white-space: normal !important;
-      overflow: visible !important;
-      text-overflow: clip !important;
-      overflow-wrap: anywhere;
-    }
-
     @media (max-width: 767px) {
       body {
         font-size: 15px;
@@ -207,24 +136,24 @@
           Mon–Sat: 9:00 AM – 8:30 PM • Sun: By Appointment
         </span>
       </div>
-
-      <div class="flex items-center gap-2 shrink-0">
-        <span id="viewport-mode-label" class="hidden sm:inline text-slate-500 font-medium">Desktop View</span>
-        <div class="inline-flex items-center bg-alabaster border border-stone-200 rounded-lg p-0.5" role="group" aria-label="Preview mode switcher">
-          <button type="button" id="view-btn-desktop" aria-pressed="true" class="px-3 py-1 rounded-md text-xs font-semibold bg-sage-600 text-purewhite transition">
-            Desktop
-          </button>
-          <button type="button" id="view-btn-mobile" aria-pressed="false" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-700 hover:bg-stone-200 transition">
-            Mobile
-          </button>
-        </div>
+  <!-- Top Utility Bar -->
+  <div class="bg-stonewarm border-b border-stone-200/90 text-xs text-slate-700">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="inline-flex items-center gap-1.5 font-medium text-sage-700 truncate">
+          <span class="w-2 h-2 rounded-full bg-sage-600 shrink-0"></span>
+          Mon–Sat: 9:00 AM – 8:30 PM • Sun: By Appointment
+        </span>
       </div>
+      <a href="tel:+919090343421" class="font-medium text-charcoal hover:text-sage-700 shrink-0 tabular-nums-clean">
+        9090343421
+      </a>
     </div>
   </div>
 
-  <!-- Outer Stage for Desktop / Mobile Frame Preview -->
-  <div id="viewport-stage" class="min-h-screen transition-colors duration-200">
-    <div id="device-frame" class="w-full transition-all duration-200">
+  <!-- Main Page Container -->
+  <div class="min-h-screen">
+    <div class="w-full">
 
       <!-- Header & Navigation -->
       <header class="sticky top-0 z-40 bg-alabaster/95 backdrop-blur-sm border-b border-stone-200/80">
@@ -835,83 +764,6 @@
           return window.innerWidth < 768;
         }
 
-        function applyViewMode(mode) {
-          try {
-            const stage = document.getElementById('viewport-stage');
-            const frame = document.getElementById('device-frame');
-            const btnDesktop = document.getElementById('view-btn-desktop');
-            const btnMobile = document.getElementById('view-btn-mobile');
-            const labelEl = document.getElementById('viewport-mode-label');
-
-            const isMobileMode = mode === 'mobile';
-            document.documentElement.classList.toggle('mobile-preview-active', isMobileMode);
-            document.body.classList.toggle('mobile-preview-active', isMobileMode);
-
-            if (stage) {
-              stage.classList.toggle('py-4', isMobileMode);
-              stage.classList.toggle('px-3', isMobileMode);
-              stage.classList.toggle('bg-stone-200/70', isMobileMode);
-            }
-
-            if (frame) {
-              if (isMobileMode) {
-                frame.classList.add('mobile-frame-card');
-              } else {
-                frame.classList.remove('mobile-frame-card');
-              }
-            }
-
-            if (btnDesktop) {
-              btnDesktop.setAttribute('aria-pressed', String(!isMobileMode));
-              btnDesktop.className = !isMobileMode
-                ? 'px-3 py-1 rounded-md text-xs font-semibold bg-sage-600 text-purewhite transition'
-                : 'px-3 py-1 rounded-md text-xs font-semibold text-slate-700 hover:bg-stone-200 transition';
-            }
-
-            if (btnMobile) {
-              btnMobile.setAttribute('aria-pressed', String(isMobileMode));
-              btnMobile.className = isMobileMode
-                ? 'px-3 py-1 rounded-md text-xs font-semibold bg-sage-600 text-purewhite transition'
-                : 'px-3 py-1 rounded-md text-xs font-semibold text-slate-700 hover:bg-stone-200 transition';
-            }
-
-            if (labelEl) {
-              labelEl.textContent = isMobileMode ? 'Mobile View (390px)' : 'Desktop View';
-            }
-
-            try {
-              localStorage.setItem('dentalClinicViewMode', isMobileMode ? 'mobile' : 'desktop');
-            } catch (e) {}
-          } catch (err) {}
-        }
-
-        function initViewportSwitcher() {
-          const btnDesktop = document.getElementById('view-btn-desktop');
-          const btnMobile = document.getElementById('view-btn-mobile');
-
-          let savedMode = null;
-          try {
-            savedMode = localStorage.getItem('dentalClinicViewMode');
-          } catch (e) {}
-
-          if (savedMode === 'mobile' || savedMode === 'desktop') {
-            applyViewMode(savedMode);
-          } else {
-            applyViewMode(isMobileViewport() ? 'mobile' : 'desktop');
-          }
-
-          if (btnDesktop) {
-            btnDesktop.addEventListener('click', function () {
-              applyViewMode('desktop');
-            });
-          }
-          if (btnMobile) {
-            btnMobile.addEventListener('click', function () {
-              applyViewMode('mobile');
-            });
-          }
-        }
-
         function renderTreatments() {
           const grid = document.getElementById('treatments-grid');
           const countEl = document.getElementById('results-count');
@@ -1383,7 +1235,7 @@
               progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
             }
 
-            if (heroVisual && window.innerWidth >= 640 && !document.body.classList.contains('mobile-preview-active')) {
+            if (heroVisual && window.innerWidth >= 640) {
               const heroParallax = Math.min(24, scrollTop * 0.05);
               heroVisual.style.transform = 'translate3d(0, ' + heroParallax.toFixed(1) + 'px, 0)';
               if (heroBadgeTop) {
@@ -1410,7 +1262,6 @@
         }
 
         document.addEventListener('DOMContentLoaded', function () {
-          try { initViewportSwitcher(); } catch (e) {}
           try { initMobileMenu(); } catch (e) {}
           try { initWhyUs(); } catch (e) {}
           try { initCategoryFiltersAndSearch(); } catch (e) {}
