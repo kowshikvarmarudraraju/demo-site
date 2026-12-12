@@ -70,9 +70,54 @@
     }
 
     .reveal {
-      opacity: 1;
-      transform: none;
+      opacity: 0;
+      transform: translateY(14px);
       transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    @keyframes fadeUpCard {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-gentle-float {
+      animation: gentleFloat 4.5s ease-in-out infinite;
+    }
+
+    .treatment-card-animate {
+      animation: fadeUpCard 0.35s ease both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal,
+      .surface-card,
+      .animate-gentle-float,
+      .treatment-card-animate {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
     }
 
     .site-shell {
@@ -171,8 +216,8 @@
           Mon–Sat: 9:00 AM – 8:30 PM • Sun: By Appointment
         </span>
       </div>
-      <a href="tel:+919090343421" class="font-medium text-charcoal hover:text-sage-700 shrink-0 tabular-nums-clean">
-        9090343421
+      <a href="tel:+917993059419" class="font-medium text-charcoal hover:text-sage-700 shrink-0 tabular-nums-clean">
+        7993059419
       </a>
     </div>
   </div>
@@ -202,10 +247,10 @@
           </nav>
 
           <div class="flex items-center gap-2 shrink-0">
-            <a href="tel:+919090343421" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-stone-300 bg-purewhite text-xs sm:text-sm font-semibold text-charcoal hover:border-sage-600 transition whitespace-nowrap tabular-nums-clean">
-              <span>Call 9090343421</span>
+            <a href="tel:+917993059419" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-stone-300 bg-purewhite text-xs sm:text-sm font-semibold text-charcoal hover:border-sage-600 transition whitespace-nowrap tabular-nums-clean">
+              <span>Call 7993059419</span>
             </a>
-            <a href="https://wa.me/919090343421?text=Hello%20Dental%20Clinic%2C%20I%20would%20like%20to%20book%20a%20dental%20consultation." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sage-600 text-purewhite text-xs sm:text-sm font-semibold hover:bg-sage-700 transition whitespace-nowrap">
+            <a href="https://wa.me/917993059419?text=Hello%20Dental%20Clinic%2C%20I%20would%20like%20to%20book%20a%20dental%20consultation." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sage-600 text-purewhite text-xs sm:text-sm font-semibold hover:bg-sage-700 transition whitespace-nowrap">
               <span>Book Visit</span>
             </a>
             <button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-menu-drawer" aria-label="Open menu" class="mobile-menu-trigger md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-stone-300 bg-purewhite text-charcoal hover:bg-stone-100 transition">
@@ -235,11 +280,11 @@
           </nav>
         </div>
         <div class="pt-4 border-t border-stone-200 space-y-2.5">
-          <a href="tel:+919090343421" class="w-full py-2.5 px-4 rounded-xl border border-stone-300 text-center text-sm font-semibold text-charcoal block tabular-nums-clean">
-            Call 9090343421
+          <a href="tel:+917993059419" class="w-full py-2.5 px-4 rounded-xl border border-stone-300 text-center text-sm font-semibold text-charcoal block tabular-nums-clean">
+            Call 7993059419
           </a>
-          <a href="https://wa.me/919090343421?text=Hello%20Dental%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-sage-600 text-purewhite text-center text-sm font-semibold block">
-            WhatsApp +919090343421
+          <a href="https://wa.me/917993059419?text=Hello%20Dental%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-sage-600 text-purewhite text-center text-sm font-semibold block">
+            WhatsApp +917993059419
           </a>
         </div>
       </aside>
@@ -271,14 +316,14 @@
               </div>
 
               <div class="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-600">
-                <span class="font-medium text-charcoal tabular-nums-clean">Direct Helpline: 9090343421</span>
+                <span class="font-medium text-charcoal tabular-nums-clean">Direct Helpline: 7993059419</span>
                 <span>•</span>
                 <span>7-Step Sterilization Protocol</span>
               </div>
             </div>
 
             <div class="lg:col-span-5 min-w-0">
-              <div id="hero-visual-wrap" class="relative rounded-3xl overflow-hidden border border-stone-200 bg-purewhite">
+              <div id="hero-visual-wrap" class="animate-gentle-float relative rounded-3xl overflow-hidden border border-stone-200 bg-purewhite">
                 <img
                   src="https://images.unsplash.com/photo-1629909615957-be38d48fbbe6?auto=format&fit=crop&w=1100&q=80"
                   alt="Modern dental clinic chair and digital treatment suite"
@@ -553,15 +598,15 @@
               </p>
 
               <div class="pt-2 space-y-2.5 text-xs sm:text-sm">
-                <p class="font-semibold tabular-nums-clean">Phone &amp; WhatsApp: 9090343421 (+919090343421)</p>
+                <p class="font-semibold tabular-nums-clean">Phone &amp; WhatsApp: 7993059419 (+917993059419)</p>
                 <p class="text-sage-100 compact-box-text">Mon–Sat: 9:00 AM – 8:30 PM</p>
               </div>
 
               <div class="pt-2 flex flex-wrap gap-2.5">
-                <a href="tel:+919090343421" class="px-4 py-2.5 rounded-xl bg-purewhite text-charcoal text-xs sm:text-sm font-semibold hover:bg-alabaster transition tabular-nums-clean">
-                  Call 9090343421
+                <a href="tel:+917993059419" class="px-4 py-2.5 rounded-xl bg-purewhite text-charcoal text-xs sm:text-sm font-semibold hover:bg-alabaster transition tabular-nums-clean">
+                  Call 7993059419
                 </a>
-                <a href="https://wa.me/919090343421?text=Hello%20Dental%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-sage-700 border border-purewhite/25 text-purewhite text-xs sm:text-sm font-semibold hover:bg-charcoal transition">
+                <a href="https://wa.me/917993059419?text=Hello%20Dental%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-sage-700 border border-purewhite/25 text-purewhite text-xs sm:text-sm font-semibold hover:bg-charcoal transition">
                   Chat on WhatsApp
                 </a>
               </div>
@@ -613,7 +658,7 @@
         <div class="site-shell w-full px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-slate-600">
           <div>
             <p class="font-display font-bold text-base text-charcoal">Dental Clinic</p>
-            <p class="mt-0.5 tabular-nums-clean">Helpline: 9090343421 • WhatsApp: +919090343421</p>
+            <p class="mt-0.5 tabular-nums-clean">Helpline: 7993059419 • WhatsApp: +917993059419</p>
           </div>
           <div class="flex flex-wrap items-center gap-4">
             <a href="#why-us" class="hover:text-sage-700">Why Us</a>
@@ -670,10 +715,10 @@
     </div>
 
     <div class="p-4 sm:p-5 border-t border-stone-200 bg-alabaster flex items-center gap-3">
-      <a id="drawer-wa-link" href="https://wa.me/919090343421" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-sage-600 text-purewhite text-center text-sm font-semibold hover:bg-sage-700 transition">
+      <a id="drawer-wa-link" href="https://wa.me/917993059419" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-sage-600 text-purewhite text-center text-sm font-semibold hover:bg-sage-700 transition">
         Ask or Book on WhatsApp
       </a>
-      <a href="tel:+919090343421" class="py-3 px-4 rounded-xl border border-stone-300 bg-purewhite text-charcoal text-sm font-semibold hover:border-sage-600 transition tabular-nums-clean">
+      <a href="tel:+917993059419" class="py-3 px-4 rounded-xl border border-stone-300 bg-purewhite text-charcoal text-sm font-semibold hover:border-sage-600 transition tabular-nums-clean">
         Call
       </a>
     </div>
@@ -681,10 +726,10 @@
 
   <!-- Mobile Sticky Quick-Action Bar -->
   <div class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-purewhite/95 backdrop-blur-sm border-t border-stone-200 px-3 py-2 flex items-center gap-2">
-    <a href="tel:+919090343421" class="flex-1 py-2.5 px-3 rounded-xl border border-stone-300 bg-alabaster text-charcoal text-xs font-semibold text-center tabular-nums-clean">
-      Call 9090343421
+    <a href="tel:+917993059419" class="flex-1 py-2.5 px-3 rounded-xl border border-stone-300 bg-alabaster text-charcoal text-xs font-semibold text-center tabular-nums-clean">
+      Call 7993059419
     </a>
-    <a href="https://wa.me/919090343421?text=Hello%20Dental%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-sage-600 text-purewhite text-xs font-semibold text-center">
+    <a href="https://wa.me/917993059419?text=Hello%20Dental%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-sage-600 text-purewhite text-xs font-semibold text-center">
       WhatsApp Visit
     </a>
   </div>
@@ -694,8 +739,8 @@
       'use strict';
 
       try {
-        const WHATSAPP_NUMBER = '919090343421';
-        const DISPLAY_PHONE = '9090343421';
+        const WHATSAPP_NUMBER = '917993059419';
+        const DISPLAY_PHONE = '7993059419';
 
         const TREATMENTS = [
           { id: 1, name: 'Dental Implants (Single Tooth)', category: 'implants', badge: 'Implants', duration: '1–2 Sittings (Crown per healing)', warranty: 'Lifetime Fixture Warranty', shortDesc: 'Titanium or zirconia root replacement with custom crown.', about: 'Replaces a single missing tooth with a biocompatible titanium or zirconia implant post and a custom-shaded crown without grinding neighboring healthy teeth.', benefits: ['Preserves adjacent natural teeth', 'Prevents jawbone resorption', 'Natural bite strength and aesthetics'], steps: ['CBCT 3D scan & digital planning', 'Minimally invasive implant placement', 'Healing & custom crown fitting'] },
@@ -844,7 +889,7 @@
 
           grid.innerHTML = visibleItems.map(function (item) {
             return (
-              '<article class="bg-purewhite rounded-2xl p-5 border border-stone-200 surface-card flex flex-col justify-between min-w-0">' +
+              '<article class="treatment-card-animate bg-purewhite rounded-2xl p-5 border border-stone-200 surface-card flex flex-col justify-between min-w-0">' +
                 '<div class="min-w-0">' +
                   '<div class="flex items-center justify-between gap-2 mb-3">' +
                     '<span class="text-xs font-semibold text-sage-700 bg-sage-100 border border-sage-200 px-3 py-1 rounded-full">' + escapeHtml(item.badge) + '</span>' +
@@ -1066,7 +1111,7 @@
             if (feedback) {
               feedback.classList.remove('hidden');
               feedback.className = 'p-3.5 rounded-xl bg-sage-50 border border-sage-200 text-xs sm:text-sm text-sage-700';
-              feedback.innerHTML = 'Opening WhatsApp to <strong>+919090343421</strong>. If it does not open automatically, <a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" class="underline font-semibold">click here to chat on WhatsApp</a>.';
+              feedback.innerHTML = 'Opening WhatsApp to <strong>+917993059419</strong>. If it does not open automatically, <a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" class="underline font-semibold">click here to chat on WhatsApp</a>.';
             }
 
             try {
