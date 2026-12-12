@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dental Clinic — Implants, Laser Care & Full-Mouth Dentistry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAF9F6',
+            purewhite: '#FFFFFF',
+            stonewarm: '#F2EFE9',
+            charcoal: '#1C2523',
+            sage: {
+              50: '#F2F6F4',
+              100: '#E2ECE7',
+              200: '#C4D7CE',
+              600: '#2F5D50',
+              700: '#23473D'
+            },
+            sand: {
+              100: '#F6F1E9',
+              700: '#8F734E'
+            }
+          },
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FAF9F6;
+      color: #1C2523;
+      overflow-x: hidden;
+    }
+
+    h1, h2, .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    .tabular-nums-clean {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .surface-card {
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .surface-card:hover {
+      transform: translateY(-2px);
+      border-color: #C4D7CE;
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    /* Simulated Mobile Preview Frame on Desktop */
+    .mobile-frame-card {
+      max-width: 390px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      border: 8px solid #1C2523 !important;
+      border-radius: 34px !important;
+      background-color: #FAF9F6 !important;
+      box-shadow: 0 20px 50px rgba(28, 37, 35, 0.16) !important;
+      overflow-x: hidden !important;
+    }
+
+    .mobile-preview-active .desktop-nav-links {
+      display: none !important;
+    }
+
+    .mobile-preview-active .mobile-menu-trigger {
+      display: inline-flex !important;
+    }
+
+    .mobile-preview-active .hero-grid {
+      grid-template-columns: 1fr !important;
+      gap: 1.5rem !important;
+    }
+
+    .mobile-preview-active .why-grid {
+      grid-template-columns: 1fr !important;
+      gap: 1.25rem !important;
+    }
+
+    .mobile-preview-active .treatments-grid {
+      grid-template-columns: 1fr !important;
+    }
+
+    .mobile-preview-active .specialists-grid,
+    .mobile-preview-active .stories-grid,
+    .mobile-preview-active .booking-grid {
+      grid-template-columns: 1fr !important;
+    }
+
+    .mobile-preview-active .stats-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .mobile-preview-active h1 {
+      font-size: 1.85rem !important;
+      line-height: 1.2 !important;
+    }
+
+    .mobile-preview-active h2 {
+      font-size: 1.45rem !important;
+      line-height: 1.25 !important;
+    }
+
+    .mobile-preview-active .single-line-heading {
+      font-size: 0.96rem !important;
+      line-height: 1.32 !important;
+      white-space: normal !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+    }
+
+    .mobile-preview-active .compact-box-text {
+      font-size: 0.8rem !important;
+      line-height: 1.4 !important;
+      white-space: normal !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 767px) {
+      body {
+        font-size: 15px;
+      }
+
+      h1 {
+        font-size: 1.85rem !important;
+        line-height: 1.2 !important;
+      }
+
+      h2 {
+        font-size: 1.45rem !important;
+        line-height: 1.28 !important;
+      }
+
+      section {
+        padding-top: 2.25rem !important;
+        padding-bottom: 2.25rem !important;
+      }
+
+      img {
+        max-height: 220px !important;
+      }
+
+      .single-line-heading {
+        font-size: 0.98rem !important;
+        line-height: 1.35 !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+      }
+
+      .compact-box-text {
+        font-size: 0.82rem !important;
+        line-height: 1.42 !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+      }
+
+      .mobile-bottom-spacer {
+        height: 82px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-charcoal antialiased">
+  <!-- Top Scroll Progress Indicator -->
+  <div class="fixed top-0 left-0 right-0 h-1 bg-stone-200/70 z-50 pointer-events-none">
+    <div id="scroll-progress-bar" class="h-full bg-sage-600 origin-left transition-transform duration-75" style="transform: scaleX(0);"></div>
+  </div>
+
+  <!-- Top Utility Bar + Viewport Switcher -->
+  <div class="bg-stonewarm border-b border-stone-200/90 text-xs text-slate-700">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="inline-flex items-center gap-1.5 font-medium text-sage-700 truncate">
+          <span class="w-2 h-2 rounded-full bg-sage-600 shrink-0"></span>
+          Mon–Sat: 9:00 AM – 8:30 PM • Sun: By Appointment
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="viewport-mode-label" class="hidden sm:inline text-slate-500 font-medium">Desktop View</span>
+        <div class="inline-flex items-center bg-alabaster border border-stone-200 rounded-lg p-0.5" role="group" aria-label="Preview mode switcher">
+          <button type="button" id="view-btn-desktop" aria-pressed="true" class="px-3 py-1 rounded-md text-xs font-semibold bg-sage-600 text-purewhite transition">
+            Desktop
+          </button>
+          <button type="button" id="view-btn-mobile" aria-pressed="false" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-700 hover:bg-stone-200 transition">
+            Mobile
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Outer Stage for Desktop / Mobile Frame Preview -->
+  <div id="viewport-stage" class="min-h-screen transition-colors duration-200">
+    <div id="device-frame" class="w-full transition-all duration-200">
+
+      <!-- Header & Navigation -->
+      <header class="sticky top-0 z-40 bg-alabaster/95 backdrop-blur-sm border-b border-stone-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <a href="#" class="flex items-center gap-2.5 min-w-0 shrink-0">
+            <span class="w-9 h-9 rounded-xl bg-sage-600 text-purewhite font-display font-bold text-base flex items-center justify-center shrink-0">
+              DC
+            </span>
+            <span class="font-display font-bold text-lg sm:text-xl text-charcoal tracking-tight truncate">
+              Dental Clinic
+            </span>
+          </a>
+
+          <nav aria-label="Primary Navigation" class="desktop-nav-links hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
+            <a href="#why-us" class="hover:text-sage-600 transition whitespace-nowrap">Why Us</a>
+            <a href="#treatments" class="hover:text-sage-600 transition whitespace-nowrap">Treatments (29)</a>
+            <a href="#specialists" class="hover:text-sage-600 transition whitespace-nowrap">Specialists</a>
+            <a href="#stories" class="hover:text-sage-600 transition whitespace-nowrap">Stories</a>
+            <a href="#faq" class="hover:text-sage-600 transition whitespace-nowrap">FAQ</a>
+          </nav>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <a href="tel:+919090343421" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-stone-300 bg-purewhite text-xs sm:text-sm font-semibold text-charcoal hover:border-sage-600 transition whitespace-nowrap tabular-nums-clean">
+              <span>Call 9090343421</span>
+            </a>
+            <a href="https://wa.me/919090343421?text=Hello%20Dental%20Clinic%2C%20I%20would%20like%20to%20book%20a%20dental%20consultation." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sage-600 text-purewhite text-xs sm:text-sm font-semibold hover:bg-sage-700 transition whitespace-nowrap">
+              <span>Book Visit</span>
+            </a>
+            <button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-menu-drawer" aria-label="Open menu" class="mobile-menu-trigger md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-stone-300 bg-purewhite text-charcoal hover:bg-stone-100 transition">
+              <span aria-hidden="true" class="text-lg leading-none">☰</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu-backdrop" class="fixed inset-0 bg-charcoal/40 z-40 hidden"></div>
+      <aside id="mobile-menu-drawer" aria-hidden="true" class="fixed top-0 right-0 bottom-0 w-72 max-w-[85vw] bg-purewhite z-50 border-l border-stone-200 p-5 flex flex-col justify-between hidden">
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-stone-200">
+            <span class="font-display font-bold text-lg text-charcoal">Dental Clinic</span>
+            <button type="button" id="close-mobile-menu" aria-label="Close menu" class="w-9 h-9 rounded-lg border border-stone-200 text-charcoal font-bold flex items-center justify-center">
+              ✕
+            </button>
+          </div>
+          <nav class="mt-4 flex flex-col gap-1 text-base font-medium text-charcoal">
+            <a href="#why-us" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-alabaster">Why Us</a>
+            <a href="#treatments" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-alabaster">Treatments (29)</a>
+            <a href="#specialists" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-alabaster">Specialists</a>
+            <a href="#stories" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-alabaster">Patient Stories</a>
+            <a href="#faq" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-alabaster">FAQ</a>
+            <a href="#book-visit" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-alabaster">Book Consultation</a>
+          </nav>
+        </div>
+        <div class="pt-4 border-t border-stone-200 space-y-2.5">
+          <a href="tel:+919090343421" class="w-full py-2.5 px-4 rounded-xl border border-stone-300 text-center text-sm font-semibold text-charcoal block tabular-nums-clean">
+            Call 9090343421
+          </a>
+          <a href="https://wa.me/919090343421?text=Hello%20Dental%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-sage-600 text-purewhite text-center text-sm font-semibold block">
+            WhatsApp +919090343421
+          </a>
+        </div>
+      </aside>
+
+      <main>
+        <!-- Hero Section -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-10 sm:pt-12 sm:pb-14">
+          <div class="hero-grid grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div class="lg:col-span-7 space-y-5 min-w-0">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-100 border border-sage-200 text-sage-700 text-xs font-semibold">
+                <span>MDS Specialists • CBCT 3D Planning • Lifetime Implant Fixture Warranty</span>
+              </div>
+
+              <h1 class="font-display font-bold text-3xl sm:text-5xl text-charcoal tracking-tight leading-tight">
+                Calm, Precision Dentistry Built for Lasting Comfort.
+              </h1>
+
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+                From single-tooth and full-arch dental implants to microscopic root canals, clear aligners, and gentle laser gum care—explore all 29 procedures with specialist guidance.
+              </p>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                <a href="#book-visit" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-sage-600 text-purewhite text-sm font-semibold hover:bg-sage-700 transition">
+                  Book Consultation on WhatsApp
+                </a>
+                <a href="#treatments" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-purewhite border border-stone-300 text-charcoal text-sm font-semibold hover:border-sage-600 transition">
+                  Explore All 29 Treatments
+                </a>
+              </div>
+
+              <div class="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-600">
+                <span class="font-medium text-charcoal tabular-nums-clean">Direct Helpline: 9090343421</span>
+                <span>•</span>
+                <span>7-Step Sterilization Protocol</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 min-w-0">
+              <div id="hero-visual-wrap" class="relative rounded-3xl overflow-hidden border border-stone-200 bg-purewhite">
+                <img
+                  src="https://images.unsplash.com/photo-1629909615957-be38d48fbbe6?auto=format&fit=crop&w=1100&q=80"
+                  alt="Modern dental clinic chair and digital treatment suite"
+                  class="w-full h-56 sm:h-72 lg:h-[300px] object-cover block"
+                  onerror="this.onerror=null;this.src='https://placehold.co/900x540/E2ECE7/23473D?text=Dental+Clinic+Suite';"
+                />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 mt-3">
+                <div id="hero-badge-top" class="bg-purewhite rounded-2xl p-3.5 border border-stone-200">
+                  <p class="text-xs font-semibold text-sage-700">4.9 / 5 Patient Rating</p>
+                  <p class="text-xs text-slate-600 mt-0.5 compact-box-text">Gentle, transparent dental care</p>
+                </div>
+                <div id="hero-badge-bottom" class="bg-purewhite rounded-2xl p-3.5 border border-stone-200">
+                  <p class="text-xs font-semibold text-sand-700">29 Procedures</p>
+                  <p class="text-xs text-slate-600 mt-0.5 compact-box-text">Implants, RCT, aligners &amp; laser</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Trust Stats Strip -->
+        <section aria-label="Clinic Highlights" class="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
+          <div class="stats-grid grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-purewhite rounded-2xl p-4 sm:p-5 border border-stone-200">
+              <p class="text-2xl sm:text-3xl font-bold text-charcoal tabular-nums-clean stat-counter" data-target="15000" data-suffix="+">15,000+</p>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 compact-box-text">Smiles &amp; treatments cared for</p>
+            </div>
+            <div class="bg-purewhite rounded-2xl p-4 sm:p-5 border border-stone-200">
+              <p class="text-2xl sm:text-3xl font-bold text-sage-700 tabular-nums-clean stat-counter" data-target="99.4" data-decimals="1" data-suffix="%">99.4%</p>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 compact-box-text">Patient satisfaction rate</p>
+            </div>
+            <div class="bg-purewhite rounded-2xl p-4 sm:p-5 border border-stone-200">
+              <p class="text-2xl sm:text-3xl font-bold text-charcoal tabular-nums-clean stat-counter" data-target="29">29</p>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 compact-box-text">Specialized dental procedures</p>
+            </div>
+            <div class="bg-purewhite rounded-2xl p-4 sm:p-5 border border-stone-200">
+              <p class="text-2xl sm:text-3xl font-bold text-sand-700 tabular-nums-clean">7-Step</p>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 compact-box-text">Class-B autoclave sterilization</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Why Patients Trust Our Clinical Care (Static Showcase, No Scroll Animation) -->
+        <section id="why-us" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-stone-200/80">
+          <div class="mb-7">
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-sage-700 bg-sage-100 border border-sage-200 px-3 py-1 rounded-full">
+              Why Us
+            </span>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-charcoal mt-2.5">
+              Why Patients Trust Our Clinical Care
+            </h2>
+          </div>
+
+          <div class="why-grid grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-5 space-y-3">
+              <button type="button" data-pillar="0" data-active="true" class="why-pillar overflow-hidden w-full text-left p-4 sm:p-5 rounded-2xl bg-purewhite border-2 border-sage-600">
+                <div class="flex items-center gap-3">
+                  <span class="pillar-num w-8 h-8 rounded-full bg-sage-600 text-purewhite text-xs font-bold flex items-center justify-center shrink-0 tabular-nums-clean">01</span>
+                  <span class="font-bold text-sm sm:text-base text-charcoal single-line-heading">Lifetime Warranty Implants</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 pl-11 compact-box-text">Swiss &amp; German implants with lifetime fixture warranty.</p>
+              </button>
+
+              <button type="button" data-pillar="1" data-active="false" class="why-pillar overflow-hidden w-full text-left p-4 sm:p-5 rounded-2xl bg-alabaster border border-stone-200">
+                <div class="flex items-center gap-3">
+                  <span class="pillar-num w-8 h-8 rounded-full bg-sage-100 text-sage-700 border border-sage-200 text-xs font-bold flex items-center justify-center shrink-0 tabular-nums-clean">02</span>
+                  <span class="font-bold text-sm sm:text-base text-charcoal single-line-heading">Pain-Free Laser &amp; 3D Care</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 pl-11 compact-box-text">CBCT 3D scans, painless laser gums &amp; microscopic RCT.</p>
+              </button>
+
+              <button type="button" data-pillar="2" data-active="false" class="why-pillar overflow-hidden w-full text-left p-4 sm:p-5 rounded-2xl bg-alabaster border border-stone-200">
+                <div class="flex items-center gap-3">
+                  <span class="pillar-num w-8 h-8 rounded-full bg-sage-100 text-sage-700 border border-sage-200 text-xs font-bold flex items-center justify-center shrink-0 tabular-nums-clean">03</span>
+                  <span class="font-bold text-sm sm:text-base text-charcoal single-line-heading">7-Step Autoclave Sterility</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 pl-11 compact-box-text">Class-B vacuum sterilization &amp; single-use disposables.</p>
+              </button>
+            </div>
+
+            <div class="lg:col-span-7 bg-purewhite rounded-3xl p-5 sm:p-6 border border-stone-200">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span id="why-active-pill" class="text-xs font-semibold text-sage-700 bg-sage-100 border border-sage-200 px-3 py-1 rounded-full">
+                  Pillar 01 • Certified Implants
+                </span>
+                <span id="why-tag" class="text-xs font-medium text-slate-500 tabular-nums-clean">Pillar 01 of 03</span>
+              </div>
+
+              <div class="rounded-2xl overflow-hidden border border-stone-200 bg-alabaster">
+                <img
+                  id="why-showcase-img"
+                  src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80"
+                  alt="Lifetime Warranty Implants"
+                  class="w-full h-48 sm:h-64 object-cover block"
+                  onerror="this.onerror=null;this.src='https://placehold.co/900x480/F2F6F4/23473D?text=Clinical+Care';"
+                />
+              </div>
+
+              <div class="mt-4 flex items-start justify-between gap-4">
+                <div class="min-w-0">
+                  <h3 id="why-title" class="font-bold text-lg sm:text-xl text-charcoal single-line-heading">Lifetime Warranty Implants</h3>
+                  <p id="why-desc" class="text-xs sm:text-sm text-slate-600 mt-1 compact-box-text">Swiss &amp; German implants with lifetime fixture warranty.</p>
+                </div>
+                <span id="why-counter" class="text-xs font-bold text-sage-700 bg-sage-50 border border-sage-200 px-2.5 py-1 rounded-lg tabular-nums-clean shrink-0">01/03</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- All 29 Interactive Treatments Directory -->
+        <section id="treatments" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-stone-200/80">
+          <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+              <span class="inline-block text-xs font-semibold uppercase tracking-wider text-sage-700 bg-sage-100 border border-sage-200 px-3 py-1 rounded-full">
+                Complete Clinical Directory
+              </span>
+              <h2 class="font-display font-bold text-2xl sm:text-4xl text-charcoal mt-2.5">
+                All 29 Dental Treatments
+              </h2>
+            </div>
+
+            <div class="w-full md:w-72">
+              <label for="treatment-search" class="sr-only">Search treatments</label>
+              <input
+                type="search"
+                id="treatment-search"
+                placeholder="Search implant, RCT, aligner..."
+                class="w-full px-4 py-2.5 rounded-xl bg-purewhite border border-stone-300 text-sm text-charcoal placeholder:text-slate-400 focus:outline-none focus:border-sage-600"
+              />
+            </div>
+          </div>
+
+          <!-- Category Tabs -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-5" role="tablist" aria-label="Treatment Categories">
+            <button type="button" role="tab" aria-selected="true" data-category="all" class="category-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-sage-600 text-purewhite transition">
+              All (29)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-category="implants" class="category-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-alabaster text-slate-700 border border-stone-200 hover:bg-stone-100 transition">
+              Implants (10)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-category="teeth" class="category-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-alabaster text-slate-700 border border-stone-200 hover:bg-stone-100 transition">
+              Teeth &amp; Jaw (12)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-category="gum" class="category-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-alabaster text-slate-700 border border-stone-200 hover:bg-stone-100 transition">
+              Gum &amp; Laser (7)
+            </button>
+          </div>
+
+          <!-- Results Count + Compact/All Toggle -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5 text-xs sm:text-sm text-slate-600">
+            <span id="results-count" class="font-medium tabular-nums-clean">Showing top 6 of 29 treatments (all 29 available)</span>
+            <button type="button" id="toggle-compact-treatments" class="font-semibold text-sage-700 hover:text-sage-600 underline">
+              Show All 29
+            </button>
+          </div>
+
+          <!-- Treatments Grid -->
+          <div id="treatments-grid" class="treatments-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+          <!-- Empty State -->
+          <div id="empty-treatments" class="hidden bg-purewhite rounded-2xl p-8 border border-stone-200 text-center mt-4">
+            <p class="font-semibold text-charcoal">No matching dental treatment found</p>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Try another keyword or reset your category filter.</p>
+            <button type="button" id="reset-filters-btn" class="mt-4 px-4 py-2 rounded-xl bg-sage-600 text-purewhite text-xs sm:text-sm font-semibold hover:bg-sage-700 transition">
+              Reset Filters
+            </button>
+          </div>
+        </section>
+
+        <!-- MDS Specialists Section -->
+        <section id="specialists" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-stone-200/80">
+          <div class="reveal mb-7">
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-sage-700 bg-sage-100 border border-sage-200 px-3 py-1 rounded-full">
+              MDS Clinical Team
+            </span>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-charcoal mt-2.5">
+              Meet Our Specialists
+            </h2>
+          </div>
+
+          <div class="specialists-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <article class="bg-purewhite rounded-2xl p-4 border border-stone-200 surface-card">
+              <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=700&q=80" alt="Dr. Rajesh Nair, MDS Prosthodontics & Implantology" class="w-full h-44 object-cover rounded-xl mb-3.5" onerror="this.onerror=null;this.src='https://placehold.co/600x400/E2ECE7/23473D?text=Dr.+Rajesh+Nair';" />
+              <h3 class="font-bold text-base text-charcoal single-line-heading">Dr. Rajesh Nair, MDS</h3>
+              <p class="text-xs font-semibold text-sage-700 mt-0.5 single-line-heading">Prosthodontics &amp; Implants</p>
+              <p class="text-xs text-slate-600 mt-1.5 compact-box-text">Full-arch implants &amp; bite rehabilitation.</p>
+            </article>
+
+            <article class="bg-purewhite rounded-2xl p-4 border border-stone-200 surface-card">
+              <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=80" alt="Dr. Ananya Rao, MDS Endodontics" class="w-full h-44 object-cover rounded-xl mb-3.5" onerror="this.onerror=null;this.src='https://placehold.co/600x400/E2ECE7/23473D?text=Dr.+Ananya+Rao';" />
+              <h3 class="font-bold text-base text-charcoal single-line-heading">Dr. Ananya Rao, MDS</h3>
+              <p class="text-xs font-semibold text-sage-700 mt-0.5 single-line-heading">Microscopic Endodontics</p>
+              <p class="text-xs text-slate-600 mt-1.5 compact-box-text">Single-sitting &amp; microscope root canals.</p>
+            </article>
+
+            <article class="bg-purewhite rounded-2xl p-4 border border-stone-200 surface-card">
+              <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=700&q=80" alt="Dr. Vikram Deshmukh, MDS Oral Surgery" class="w-full h-44 object-cover rounded-xl mb-3.5" onerror="this.onerror=null;this.src='https://placehold.co/600x400/E2ECE7/23473D?text=Dr.+Vikram+Deshmukh';" />
+              <h3 class="font-bold text-base text-charcoal single-line-heading">Dr. Vikram Deshmukh, MDS</h3>
+              <p class="text-xs font-semibold text-sage-700 mt-0.5 single-line-heading">Oral &amp; Maxillofacial Surgery</p>
+              <p class="text-xs text-slate-600 mt-1.5 compact-box-text">Wisdom teeth, bone grafts &amp; jaw care.</p>
+            </article>
+
+            <article class="bg-purewhite rounded-2xl p-4 border border-stone-200 surface-card">
+              <img src="https://images.unsplash.com/photo-1594824476967-48c8b964ac31?auto=format&fit=crop&w=700&q=80" alt="Dr. Meera Kulkarni, MDS Orthodontics & Periodontics" class="w-full h-44 object-cover rounded-xl mb-3.5" onerror="this.onerror=null;this.src='https://placehold.co/600x400/E2ECE7/23473D?text=Dr.+Meera+Kulkarni';" />
+              <h3 class="font-bold text-base text-charcoal single-line-heading">Dr. Meera Kulkarni, MDS</h3>
+              <p class="text-xs font-semibold text-sage-700 mt-0.5 single-line-heading">Aligners &amp; Laser Gum Care</p>
+              <p class="text-xs text-slate-600 mt-1.5 compact-box-text">Clear aligners, braces &amp; laser gums.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Patient Stories -->
+        <section id="stories" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-stone-200/80">
+          <div class="reveal mb-7">
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-sage-700 bg-sage-100 border border-sage-200 px-3 py-1 rounded-full">
+              Patient Experiences
+            </span>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-charcoal mt-2.5">
+              Stories From Our Patients
+            </h2>
+          </div>
+
+          <div class="stories-grid grid grid-cols-1 md:grid-cols-3 gap-4">
+            <article class="bg-purewhite rounded-2xl p-5 border border-stone-200">
+              <p class="text-xs font-semibold text-sand-700">Full-Arch Implant Care</p>
+              <h3 class="font-bold text-base text-charcoal mt-1 single-line-heading">Suresh Menon</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-2 compact-box-text">Clear 3D scan plan and comfortable recovery.</p>
+            </article>
+
+            <article class="bg-purewhite rounded-2xl p-5 border border-stone-200">
+              <p class="text-xs font-semibold text-sage-700">Single-Sitting Root Canal</p>
+              <h3 class="font-bold text-base text-charcoal mt-1 single-line-heading">Kavita Sharma</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-2 compact-box-text">Calm team and quick relief from tooth pain.</p>
+            </article>
+
+            <article class="bg-purewhite rounded-2xl p-5 border border-stone-200">
+              <p class="text-xs font-semibold text-sage-700">Clear Aligners</p>
+              <h3 class="font-bold text-base text-charcoal mt-1 single-line-heading">Rohan Verma</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-2 compact-box-text">Discreet aligner trays with steady progress.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- FAQ Accordion -->
+        <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-12 border-t border-stone-200/80">
+          <div class="reveal mb-6">
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-sage-700 bg-sage-100 border border-sage-200 px-3 py-1 rounded-full">
+              Common Questions
+            </span>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-charcoal mt-2.5">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div id="faq-list" class="space-y-3"></div>
+        </section>
+
+        <!-- Appointment & WhatsApp Consultation Section -->
+        <section id="book-visit" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-stone-200/80">
+          <div class="booking-grid grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-5 bg-sage-600 text-purewhite rounded-3xl p-6 sm:p-7 space-y-4">
+              <span class="inline-block text-xs font-semibold uppercase tracking-wider bg-purewhite/15 px-3 py-1 rounded-full">
+                Direct Clinic Desk
+              </span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-purewhite">
+                Book Your Dental Visit
+              </h2>
+              <p class="text-xs sm:text-sm text-sage-50 leading-relaxed">
+                Send your preferred treatment or dental concern directly on WhatsApp or call our clinic desk for appointment slots.
+              </p>
+
+              <div class="pt-2 space-y-2.5 text-xs sm:text-sm">
+                <p class="font-semibold tabular-nums-clean">Phone &amp; WhatsApp: 9090343421 (+919090343421)</p>
+                <p class="text-sage-100 compact-box-text">Mon–Sat: 9:00 AM – 8:30 PM</p>
+              </div>
+
+              <div class="pt-2 flex flex-wrap gap-2.5">
+                <a href="tel:+919090343421" class="px-4 py-2.5 rounded-xl bg-purewhite text-charcoal text-xs sm:text-sm font-semibold hover:bg-alabaster transition tabular-nums-clean">
+                  Call 9090343421
+                </a>
+                <a href="https://wa.me/919090343421?text=Hello%20Dental%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-sage-700 border border-purewhite/25 text-purewhite text-xs sm:text-sm font-semibold hover:bg-charcoal transition">
+                  Chat on WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-purewhite rounded-3xl p-6 sm:p-7 border border-stone-200">
+              <form id="whatsapp-booking-form" class="space-y-4" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="patient-name" class="block text-xs font-semibold text-charcoal mb-1.5">Full Name *</label>
+                    <input type="text" id="patient-name" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-stone-300 text-sm text-charcoal focus:outline-none focus:border-sage-600" />
+                  </div>
+                  <div>
+                    <label for="patient-phone" class="block text-xs font-semibold text-charcoal mb-1.5">Mobile Number *</label>
+                    <input type="tel" id="patient-phone" required placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-stone-300 text-sm text-charcoal focus:outline-none focus:border-sage-600" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="patient-service" class="block text-xs font-semibold text-charcoal mb-1.5">Treatment / Concern</label>
+                  <select id="patient-service" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-stone-300 text-sm text-charcoal focus:outline-none focus:border-sage-600">
+                    <option value="Dental Implant Consultation">Dental Implant Consultation</option>
+                    <option value="Root Canal Treatment (RCT)">Root Canal Treatment (RCT)</option>
+                    <option value="Clear Aligners / Braces">Clear Aligners / Braces</option>
+                    <option value="Crowns, Bridges or Veneers">Crowns, Bridges or Veneers</option>
+                    <option value="Gum / Laser Dentistry">Gum / Laser Dentistry</option>
+                    <option value="Routine Checkup & Cleaning">Routine Checkup &amp; Cleaning</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="patient-notes" class="block text-xs font-semibold text-charcoal mb-1.5">Preferred Day / Notes (Optional)</label>
+                  <textarea id="patient-notes" rows="3" placeholder="Share preferred time or any tooth sensitivity..." class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-stone-300 text-sm text-charcoal focus:outline-none focus:border-sage-600"></textarea>
+                </div>
+
+                <div id="form-feedback" class="hidden"></div>
+
+                <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-sage-600 text-purewhite text-sm font-semibold hover:bg-sage-700 transition">
+                  Send Inquiry on WhatsApp
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="bg-stonewarm border-t border-stone-200 mt-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-slate-600">
+          <div>
+            <p class="font-display font-bold text-base text-charcoal">Dental Clinic</p>
+            <p class="mt-0.5 tabular-nums-clean">Helpline: 9090343421 • WhatsApp: +919090343421</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#why-us" class="hover:text-sage-700">Why Us</a>
+            <a href="#treatments" class="hover:text-sage-700">Treatments</a>
+            <a href="#faq" class="hover:text-sage-700">FAQ</a>
+            <a href="#book-visit" class="hover:text-sage-700">Book Visit</a>
+          </div>
+        </div>
+      </footer>
+
+      <div class="mobile-bottom-spacer md:hidden"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Treatment Detail Drawer -->
+  <div id="drawer-backdrop" class="fixed inset-0 bg-charcoal/45 z-50 hidden"></div>
+  <aside id="treatment-drawer" aria-hidden="true" aria-labelledby="drawer-title" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-purewhite z-50 border-l border-stone-200 translate-x-full transition-transform duration-200 flex flex-col justify-between">
+    <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-stone-200">
+        <div>
+          <span id="drawer-badge" class="inline-block text-xs font-semibold text-sage-700 bg-sage-100 border border-sage-200 px-3 py-1 rounded-full"></span>
+          <h3 id="drawer-title" class="font-display font-bold text-xl text-charcoal mt-2"></h3>
+        </div>
+        <button type="button" id="close-drawer-btn" aria-label="Close treatment details" class="w-9 h-9 rounded-xl border border-stone-200 text-charcoal font-bold flex items-center justify-center shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 text-xs">
+        <div class="bg-alabaster rounded-xl p-3 border border-stone-200">
+          <p class="text-slate-500 font-medium">Typical Timeline</p>
+          <p id="drawer-duration" class="font-semibold text-charcoal mt-0.5"></p>
+        </div>
+        <div class="bg-alabaster rounded-xl p-3 border border-stone-200">
+          <p class="text-slate-500 font-medium">Clinical Coverage</p>
+          <p id="drawer-warranty" class="font-semibold text-sage-700 mt-0.5"></p>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Overview</h4>
+        <p id="drawer-about" class="text-sm text-slate-700 leading-relaxed"></p>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Key Benefits</h4>
+        <ul id="drawer-benefits" class="space-y-2"></ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Treatment Steps</h4>
+        <ol id="drawer-steps" class="space-y-2.5"></ol>
+      </div>
+    </div>
+
+    <div class="p-4 sm:p-5 border-t border-stone-200 bg-alabaster flex items-center gap-3">
+      <a id="drawer-wa-link" href="https://wa.me/919090343421" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-sage-600 text-purewhite text-center text-sm font-semibold hover:bg-sage-700 transition">
+        Ask or Book on WhatsApp
+      </a>
+      <a href="tel:+919090343421" class="py-3 px-4 rounded-xl border border-stone-300 bg-purewhite text-charcoal text-sm font-semibold hover:border-sage-600 transition tabular-nums-clean">
+        Call
+      </a>
+    </div>
+  </aside>
+
+  <!-- Mobile Sticky Quick-Action Bar -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-purewhite/95 backdrop-blur-sm border-t border-stone-200 px-3 py-2 flex items-center gap-2">
+    <a href="tel:+919090343421" class="flex-1 py-2.5 px-3 rounded-xl border border-stone-300 bg-alabaster text-charcoal text-xs font-semibold text-center tabular-nums-clean">
+      Call 9090343421
+    </a>
+    <a href="https://wa.me/919090343421?text=Hello%20Dental%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-sage-600 text-purewhite text-xs font-semibold text-center">
+      WhatsApp Visit
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      try {
+        const WHATSAPP_NUMBER = '919090343421';
+        const DISPLAY_PHONE = '9090343421';
+
+        const TREATMENTS = [
+          { id: 1, name: 'Dental Implants (Single Tooth)', category: 'implants', badge: 'Implants', duration: '1–2 Sittings (Crown per healing)', warranty: 'Lifetime Fixture Warranty', shortDesc: 'Titanium or zirconia root replacement with custom crown.', about: 'Replaces a single missing tooth with a biocompatible titanium or zirconia implant post and a custom-shaded crown without grinding neighboring healthy teeth.', benefits: ['Preserves adjacent natural teeth', 'Prevents jawbone resorption', 'Natural bite strength and aesthetics'], steps: ['CBCT 3D scan & digital planning', 'Minimally invasive implant placement', 'Healing & custom crown fitting'] },
+          { id: 2, name: 'All-on-4 / All-on-6 / All-on-8 Dental Implants', category: 'implants', badge: 'Implants', duration: '3–5 Days (Protocol Dependent)', warranty: 'Lifetime Fixture Warranty', shortDesc: 'Full-arch fixed teeth supported on 4, 6, or 8 implants.', about: 'Full-arch tooth restoration anchored on strategically angled implants to restore chewing efficiency and facial support for multiple or all missing teeth.', benefits: ['Fixed arch stability without loose dentures', 'Restores full-arch biting force', 'Tailored to bone density via 3D scan'], steps: ['3D CBCT bone mapping & bite scan', 'Guided implant placement', 'Fixed provisional & final bridge delivery'] },
+          { id: 3, name: 'Full Mouth Rehabilitation', category: 'implants', badge: 'Implants', duration: 'Multi-Stage Planned Care', warranty: 'Planned Clinical Warranty', shortDesc: 'Comprehensive bite, crown, implant & gum restoration.', about: 'Coordinated full-mouth reconstruction addressing worn, missing, or broken teeth and bite collapse to restore comfort, function, and facial harmony.', benefits: ['Corrects collapsed bite vertical dimension', 'Combines implants, crowns & veneers', 'Long-term joint and tooth protection'], steps: ['Full diagnostic records & 3D analysis', 'Gum & foundational stabilization', 'Phased prosthetic & bite restoration'] },
+          { id: 4, name: 'Immediate Loading Implants', category: 'implants', badge: 'Implants', duration: 'Same-Day / Rapid Provisional', warranty: 'Lifetime Fixture Warranty', shortDesc: 'Early provisional teeth when bone stability permits.', about: 'Selected implant cases can receive a provisional tooth soon after placement when primary stability and bite forces are favorable.', benefits: ['Avoids extended gaps in visible areas', '3D-guided precision placement', 'Transition to final crown after healing'], steps: ['CBCT stability & bite evaluation', 'Precision implant insertion', 'Immediate provisional tooth & follow-up'] },
+          { id: 5, name: 'Zygomatic & Pterygoid Implants', category: 'implants', badge: 'Implants', duration: 'Specialist Surgical Protocol', warranty: 'Lifetime Fixture Warranty', shortDesc: 'Advanced anchorage for severe upper jaw bone loss.', about: 'Specialized implants anchored in the dense zygomatic (cheekbone) or pterygoid bone for patients with severe upper jaw resorption.', benefits: ['Addresses severe maxillary bone loss', 'Performed by MDS maxillofacial & implant team', 'Supports fixed full-arch prostheses'], steps: ['High-resolution 3D anatomical mapping', 'Specialist surgical placement under anesthesia', 'Prosthetic rehabilitation & monitoring'] },
+          { id: 6, name: 'Sinus Lift / Bone Grafting', category: 'implants', badge: 'Implants', duration: 'Healing Before / With Implant', warranty: 'Clinical Regenerative Care', shortDesc: 'Rebuilds jawbone height or volume for implants.', about: 'Augments thin or resorbed jawbone or gently lifts the sinus floor membrane to create a secure foundation for dental implants.', benefits: ['Enables implants in low-bone zones', 'Uses biocompatible graft materials', '3D-verified volume before restoration'], steps: ['3D scan bone & sinus assessment', 'Graft or sinus elevation procedure', 'Healing verification & implant phase'] },
+          { id: 7, name: 'Mini Dental Implants', category: 'implants', badge: 'Implants', duration: 'Single-Visit Placement', warranty: 'Lifetime Fixture Warranty', shortDesc: 'Slim-diameter implants for select spaces or retention.', about: 'Narrow-diameter implants used in select tight spaces or to help stabilize removable dentures where standard implants are unsuitable.', benefits: ['Conservative placement protocol', 'Helpful for denture retention', 'Quick recovery guidance'], steps: ['Clinical & radiographic check', 'Slim implant placement', 'Attachment or crown fitting'] },
+          { id: 8, name: 'Implant-Supported Bridges', category: 'implants', badge: 'Implants', duration: 'Staged Prosthetic Care', warranty: 'Lifetime Fixture Warranty', shortDesc: 'Multi-tooth fixed bridge anchored on dental implants.', about: 'Replaces several consecutive missing teeth using implants as pillars rather than relying solely on natural teeth.', benefits: ['Distributes chewing load across implants', 'Avoids overloading natural teeth', 'Custom shade matching'], steps: ['3D planning & implant placement', 'Tissue healing & impression/scan', 'Fixed bridge cementation or screw retention'] },
+          { id: 9, name: 'Overdentures (Implant-Retained)', category: 'implants', badge: 'Implants', duration: 'Staged Prosthetic Care', warranty: 'Clinical Prosthetic Care', shortDesc: 'Removable dentures that snap onto implants for grip.', about: 'Combines the hygiene access of a removable denture with secure snap-on attachment to implants to reduce slipping.', benefits: ['Stronger retention than conventional dentures', 'Easier daily cleaning access', 'Improves speech and chewing confidence'], steps: ['Implant placement & healing', 'Precision attachment fitting', 'Bite check & home-care training'] },
+          { id: 10, name: '3D Guided Implant Surgery', category: 'implants', badge: 'Implants', duration: 'Computer-Guided Sitting', warranty: 'Lifetime Fixture Warranty', shortDesc: 'CBCT + 3D surgical stent for pinpoint placement.', about: 'Uses CBCT 3D imaging and digital treatment planning to fabricate a custom surgical guide for accurate angulation and depth.', benefits: ['High-precision digital angulation', 'Respects vital nerves and sinuses', 'Streamlined chairside procedure'], steps: ['CBCT scan & digital intraoral model', 'Virtual implant positioning & guide print', 'Guided placement & post-op check'] },
+
+          { id: 11, name: 'Root Canal Treatment (RCT)', category: 'teeth', badge: 'Teeth & Jaw', duration: '1–2 Sittings', warranty: 'Clinical Endodontic Care', shortDesc: 'Removes infected pulp to save your natural tooth.', about: 'Cleans, shapes, disinfects, and seals the root canal system of a deeply decayed, cracked, or infected tooth so it can stay functional.', benefits: ['Saves natural tooth structure', 'Relieves toothache and infection', 'Prepared for protective crown'], steps: ['Local anesthesia & isolation', 'Cleaning, shaping & disinfection', 'Canal sealing & crown recommendation'] },
+          { id: 12, name: 'Single-Sitting Root Canal', category: 'teeth', badge: 'Teeth & Jaw', duration: 'Single Appointment', warranty: 'Clinical Endodontic Care', shortDesc: 'Complete root canal cleaning & sealing in one visit.', about: 'Completes root canal therapy in a single visit for eligible cases using rotary instrumentation and electronic apex location.', benefits: ['Fewer clinic visits', 'Immediate relief from acute pain', 'Ready for post-endodontic restoration'], steps: ['Diagnostic X-ray & numbing', 'Single-visit canal disinfection & obturation', 'Core build-up & crown planning'] },
+          { id: 13, name: 'Microscopic Root Canal Treatment', category: 'teeth', badge: 'Teeth & Jaw', duration: '1–2 Sittings (Magnified)', warranty: 'Clinical Endodontic Care', shortDesc: 'High-magnification endodontics for complex canals.', about: 'Uses a dental operating microscope with coaxial illumination to locate fine accessory canals, calcifications, or fractures.', benefits: ['High magnification and shadow-free light', 'Helps find hidden or extra canals', 'Conservative tooth preservation'], steps: ['Microscope evaluation & imaging', 'Magnified canal negotiation & cleaning', 'Precision sealing & crown restoration'] },
+          { id: 14, name: 'Crowns & Bridges (Zirconia / Metal-Free / Ceramic)', category: 'teeth', badge: 'Teeth & Jaw', duration: '2 Visits (Scan/Impression to Fit)', warranty: 'Material Warranty (As Selected)', shortDesc: 'Custom caps & bridges in zirconia, ceramic, or PFM.', about: 'Restores weakened, root-canal-treated, or missing teeth using durable zirconia, all-ceramic, or porcelain-fused-to-metal crowns and bridges.', benefits: ['Natural translucency and shade options', 'Protects treated or fractured teeth', 'Custom marginal fit'], steps: ['Tooth preparation & digital/physical impression', 'Shade selection & lab fabrication', 'Bite verification & final cementation'] },
+          { id: 15, name: 'Tooth-Colored Fillings (Composite)', category: 'teeth', badge: 'Teeth & Jaw', duration: 'Single Visit', warranty: 'Clinical Restorative Care', shortDesc: 'Adhesive resin fillings matched to tooth shade.', about: 'Restores cavities, chips, or minor wear using layered composite resin bonded directly to prepared tooth enamel and dentin.', benefits: ['Matches natural tooth color', 'Conservative bonding to tooth structure', 'Polished smooth for comfortable bite'], steps: ['Decay removal & enamel conditioning', 'Shade-matched composite layering', 'LED curing, shaping & polish'] },
+          { id: 16, name: 'Dental Veneers (Porcelain / Composite)', category: 'teeth', badge: 'Teeth & Jaw', duration: '1–2 Visits (Type Dependent)', warranty: 'Material Warranty (As Selected)', shortDesc: 'Thin front shells for shape, spacing & color.', about: 'Custom porcelain or chairside composite veneers bonded to front tooth surfaces to refine proportions, gaps, chips, or intrinsic staining.', benefits: ['Refines smile symmetry and shade', 'Minimal enamel removal for porcelain', 'Stain-resistant glazed finish'], steps: ['Smile assessment & shade design', 'Conservative prep & scan/impression', 'Try-in & adhesive bonding'] },
+          { id: 17, name: 'Smile Designing / Cosmetic Dentistry', category: 'teeth', badge: 'Teeth & Jaw', duration: 'Personalized Multi-Step', warranty: 'Tailored Aesthetic Plan', shortDesc: 'Esthetic planning for tooth symmetry & harmony.', about: 'Evaluates tooth proportions, lip line, shade, and bite alignment to plan cosmetic improvements tailored to your facial features.', benefits: ['Coordinated aesthetic treatment plan', 'Preview-guided expectations', 'Balances beauty with bite function'], steps: ['Smile analysis, photos & digital scan', 'Customized shade & contour plan', 'Phased cosmetic & restorative care'] },
+          { id: 18, name: 'Teeth Whitening / Bleaching', category: 'teeth', badge: 'Teeth & Jaw', duration: 'In-Clinic / Take-Home Plan', warranty: 'Shade Improvement Care', shortDesc: 'Safe whitening to lift surface & deep stains.', about: 'Brightens natural enamel shades caused by coffee, tea, dietary pigments, or aging under professional gum protection.', benefits: ['Controlled in-office or home protocol', 'Gums protected during treatment', 'Post-care sensitivity guidance'], steps: ['Shade check & gum barrier protection', 'Whitening gel application & monitoring', 'Rinse, desensitizing care & shade review'] },
+          { id: 19, name: 'Orthodontics (Braces – Metal / Ceramic / Self-Ligating)', category: 'teeth', badge: 'Teeth & Jaw', duration: 'Active Alignment Months', warranty: 'Orthodontic Care Plan', shortDesc: 'Fixed braces to align crowded or spaced teeth.', about: 'Gradually aligns crooked teeth, crowding, gaps, and bite mismatches using metal, tooth-colored ceramic, or low-friction self-ligating brackets.', benefits: ['Addresses simple to complex malocclusion', 'Multiple bracket aesthetics options', 'Improves bite and cleanability'], steps: ['Orthodontic records, X-rays & bite plan', 'Bracket bonding & periodic adjustments', 'Debonding & retainer phase'] },
+          { id: 20, name: 'Clear Aligners / Invisalign', category: 'teeth', badge: 'Teeth & Jaw', duration: 'Staged Aligner Sets', warranty: 'Aligner Treatment Plan', shortDesc: 'Removable clear trays for discreet alignment.', about: 'Uses a custom series of removable transparent aligners to straighten teeth step by step with minimal visual impact.', benefits: ['Removable for eating and brushing', 'Discreet clear trays', 'Digital progress tracking'], steps: ['3D scan & digital tooth-movement plan', 'Receive staged aligner sets & checkups', 'Refinements & retention trays'] },
+          { id: 21, name: 'Tooth Extraction & Wisdom Tooth Removal (Impactions)', category: 'teeth', badge: 'Teeth & Jaw', duration: 'Single Surgical Visit', warranty: 'Post-Op Surgical Care', shortDesc: 'Simple extractions & impacted wisdom tooth removal.', about: 'Removes non-restorable teeth or impacted/partially erupted third molars causing pain, swelling, crowding, or gum infection.', benefits: ['Relieves wisdom tooth pain and pressure', 'Protects adjacent second molars', 'Clear post-extraction recovery steps'], steps: ['X-ray / CBCT root & nerve assessment', 'Local anesthesia & atraumatic removal', 'Gauze hemostasis & healing instructions'] },
+          { id: 22, name: 'Pediatric Dentistry (Kids Dental Care)', category: 'teeth', badge: 'Teeth & Jaw', duration: 'Child-Paced Visits', warranty: 'Preventive & Kids Care', shortDesc: 'Gentle checkups, fillings & habit care for kids.', about: 'Child-friendly preventive and restorative dentistry for infants, children, and teens, focusing on cavity prevention, baby teeth, and growth.', benefits: ['Calm, age-appropriate explanations', 'Protects developing permanent teeth', 'Early cavity and habit guidance'], steps: ['Gentle checkup & comfort building', 'Preventive or restorative care', 'Parent brushing & diet guidance'] },
+
+          { id: 23, name: 'Gum Treatment (Scaling, Root Planing & Periodontal Care)', category: 'gum', badge: 'Gum & Laser', duration: '1–2 Sittings / Periodontal Care', warranty: 'Periodontal Maintenance', shortDesc: 'Removes plaque & tartar to calm bleeding gums.', about: 'Treats gingivitis and periodontitis by removing plaque, calculus (tartar), and root-surface deposits to reduce gum inflammation and bleeding.', benefits: ['Helps stop gum bleeding and bad breath', 'Supports tooth attachment health', 'Maintenance schedule for long-term stability'], steps: ['Gum pocket & tartar assessment', 'Ultrasonic scaling & root planing', 'Home hygiene & recall schedule'] },
+          { id: 24, name: 'Laser Dentistry (Gum Shaping, Depigmentation & Painless Procedures)', category: 'gum', badge: 'Gum & Laser', duration: 'Targeted Laser Sitting', warranty: 'Laser Clinical Care', shortDesc: 'Soft-tissue laser contouring, depigmentation & care.', about: 'Uses dental soft-tissue laser energy for gum reshaping, dark gum depigmentation, frenectomy, and selected gentle soft-tissue procedures.', benefits: ['Minimal bleeding and clean tissue margins', 'Often avoids stitches in soft-tissue work', 'Comfortable healing experience'], steps: ['Laser suitability & eye-protection setup', 'Controlled soft-tissue laser treatment', 'Post-care soothing instructions'] },
+          { id: 25, name: 'Dental Bridges (Traditional Tooth-Supported)', category: 'gum', badge: 'Gum & Laser', duration: '2 Visits (Prep to Cementation)', warranty: 'Material Warranty (As Selected)', shortDesc: 'Fixed bridge anchored on neighboring crowned teeth.', about: 'Replaces one or more missing teeth using a custom pontic suspended between crowns fitted on healthy adjacent abutment teeth.', benefits: ['Fixed non-removable replacement', 'Restores chewing and arch contact', 'Custom tooth shade and contour'], steps: ['Abutment tooth preparation & scan/impression', 'Bridge fabrication & fit check', 'Final cementation & bite check'] },
+          { id: 26, name: 'Dentures (Complete & Partial – Acrylic / Flexible)', category: 'gum', badge: 'Gum & Laser', duration: 'Multi-Visit Prosthetic Fit', warranty: 'Denture Fit & Care', shortDesc: 'Removable partial or complete acrylic/flexible dentures.', about: 'Custom-made removable prostheses—available as acrylic or flexible dentures—to replace partial or complete tooth loss.', benefits: ['Flexible options offer comfort and adaptability', 'Restores basic chewing and appearance', 'Adjustable fit as gums settle'], steps: ['Primary & secondary impressions', 'Jaw relation & tooth try-in', 'Final delivery & adjustment visits'] },
+          { id: 27, name: 'Preventive Care (Checkups, Cleaning, Fluoride & Sealants)', category: 'gum', badge: 'Gum & Laser', duration: 'Routine Preventive Visit', warranty: 'Preventive Care Plan', shortDesc: 'Exams, polishing, fluoride varnish & pit sealants.', about: 'Routine oral exams, professional cleaning/polishing, fluoride applications, and fissure sealants to catch issues early and protect enamel.', benefits: ['Early detection saves time and tooth structure', 'Sealants shield deep back-tooth grooves', 'Fluoride strengthens enamel resistance'], steps: ['Comprehensive oral exam & screening', 'Ultrasonic cleaning & polishing', 'Fluoride varnish / sealants if indicated'] },
+          { id: 28, name: 'Oral & Maxillofacial Surgery (Jaw, Cyst, Trauma & Biopsy)', category: 'gum', badge: 'Gum & Laser', duration: 'Specialist Surgical Care', warranty: 'Surgical Clinical Care', shortDesc: 'Surgical care for cysts, trauma, pathology & jaw issues.', about: 'Specialist oral and maxillofacial surgical procedures including cyst/lesion removal, biopsy, facial trauma care, and pre-prosthetic jaw surgery.', benefits: ['Managed by MDS maxillofacial surgeon', 'Diagnostic clarity with histopathology when needed', 'Structured post-operative follow-up'], steps: ['Clinical exam & imaging/lab workup', 'Planned surgical procedure', 'Post-op review & recovery care'] },
+          { id: 29, name: 'TMJ / Jaw Pain Treatment', category: 'gum', badge: 'Gum & Laser', duration: 'Assessment & Phased Care', warranty: 'TMJ Symptom Care', shortDesc: 'Care for jaw clicking, tightness, clenching & pain.', about: 'Addresses temporomandibular joint (TMJ) discomfort, jaw stiffness, clicking, morning soreness, and teeth grinding (bruxism).', benefits: ['Targets jaw strain and bite contributors', 'May include nightguards or bite therapy', 'Guidance on jaw rest and habits'], steps: ['TMJ & bite/muscle evaluation', 'Tailored conservative or splint therapy', 'Symptom tracking & adjustments'] }
+        ];
+
+        const FAQS = [
+          { q: 'How do I book an appointment or ask for a second opinion?', a: 'Call or WhatsApp Dental Clinic directly at 9090343421. You can also use the consultation form on this page to open a pre-filled WhatsApp message to +919090343421.' },
+          { q: 'Which treatments have a lifetime warranty?', a: 'Dental implant fixtures—including single-tooth implants, All-on-4/6/8, immediate loading, zygomatic/pterygoid implants, mini implants, implant bridges, and 3D guided implant surgery—carry a lifetime fixture warranty, while crowns, bridges, veneers, and aligners follow their respective material or treatment terms.' },
+          { q: 'Are Root Canal Treatments and Laser procedures painful?', a: 'Local anesthesia is used for Root Canal Treatments—including single-sitting and microscopic RCT—to keep you comfortable. Soft-tissue laser procedures are designed for precision with minimal bleeding and smooth recovery.' },
+          { q: 'How do I find a specific treatment among all 29 procedures?', a: 'Use the All (29), Implants (10), Teeth & Jaw (12), or Gum & Laser (7) filter tabs in the Treatments section, type a keyword like "implant", "RCT", "aligner", "laser", or "TMJ" in the search box, or click any card to view full details.' },
+          { q: 'What should I do if I have sudden tooth pain or swelling?', a: 'Reach out right away by phone or WhatsApp at 9090343421 so our team can help coordinate timely evaluation for pain relief, root canal care, or urgent dental concerns.' }
+        ];
+
+        const PILLARS = [
+          {
+            pill: 'Pillar 01 • Certified Implants',
+            tag: 'Pillar 01 of 03',
+            title: 'Lifetime Warranty Implants',
+            desc: 'Swiss & German implants with lifetime fixture warranty.',
+            img: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80',
+            alt: 'Lifetime Warranty Implants',
+            counter: '01/03'
+          },
+          {
+            pill: 'Pillar 02 • Digital & Laser Care',
+            tag: 'Pillar 02 of 03',
+            title: 'Pain-Free Laser & 3D Care',
+            desc: 'CBCT 3D scans, painless laser gums & microscopic RCT.',
+            img: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=80',
+            alt: 'Pain-Free Laser & 3D Care',
+            counter: '02/03'
+          },
+          {
+            pill: 'Pillar 03 • Clinical Safety',
+            tag: 'Pillar 03 of 03',
+            title: '7-Step Autoclave Sterility',
+            desc: 'Class-B vacuum sterilization & single-use disposables.',
+            img: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1000&q=80',
+            alt: '7-Step Autoclave Sterility',
+            counter: '03/03'
+          }
+        ];
+
+        let activeCategory = 'all';
+        let searchQuery = '';
+        let compactTreatmentsView = true;
+
+        function escapeHtml(str) {
+          return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function buildWhatsAppUrl(message) {
+          return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+        }
+
+        function isMobileViewport() {
+          return window.innerWidth < 768;
+        }
+
+        function applyViewMode(mode) {
+          try {
+            const stage = document.getElementById('viewport-stage');
+            const frame = document.getElementById('device-frame');
+            const btnDesktop = document.getElementById('view-btn-desktop');
+            const btnMobile = document.getElementById('view-btn-mobile');
+            const labelEl = document.getElementById('viewport-mode-label');
+
+            const isMobileMode = mode === 'mobile';
+            document.documentElement.classList.toggle('mobile-preview-active', isMobileMode);
+            document.body.classList.toggle('mobile-preview-active', isMobileMode);
+
+            if (stage) {
+              stage.classList.toggle('py-4', isMobileMode);
+              stage.classList.toggle('px-3', isMobileMode);
+              stage.classList.toggle('bg-stone-200/70', isMobileMode);
+            }
+
+            if (frame) {
+              if (isMobileMode) {
+                frame.classList.add('mobile-frame-card');
+              } else {
+                frame.classList.remove('mobile-frame-card');
+              }
+            }
+
+            if (btnDesktop) {
+              btnDesktop.setAttribute('aria-pressed', String(!isMobileMode));
+              btnDesktop.className = !isMobileMode
+                ? 'px-3 py-1 rounded-md text-xs font-semibold bg-sage-600 text-purewhite transition'
+                : 'px-3 py-1 rounded-md text-xs font-semibold text-slate-700 hover:bg-stone-200 transition';
+            }
+
+            if (btnMobile) {
+              btnMobile.setAttribute('aria-pressed', String(isMobileMode));
+              btnMobile.className = isMobileMode
+                ? 'px-3 py-1 rounded-md text-xs font-semibold bg-sage-600 text-purewhite transition'
+                : 'px-3 py-1 rounded-md text-xs font-semibold text-slate-700 hover:bg-stone-200 transition';
+            }
+
+            if (labelEl) {
+              labelEl.textContent = isMobileMode ? 'Mobile View (390px)' : 'Desktop View';
+            }
+
+            try {
+              localStorage.setItem('dentalClinicViewMode', isMobileMode ? 'mobile' : 'desktop');
+            } catch (e) {}
+          } catch (err) {}
+        }
+
+        function initViewportSwitcher() {
+          const btnDesktop = document.getElementById('view-btn-desktop');
+          const btnMobile = document.getElementById('view-btn-mobile');
+
+          let savedMode = null;
+          try {
+            savedMode = localStorage.getItem('dentalClinicViewMode');
+          } catch (e) {}
+
+          if (savedMode === 'mobile' || savedMode === 'desktop') {
+            applyViewMode(savedMode);
+          } else {
+            applyViewMode(isMobileViewport() ? 'mobile' : 'desktop');
+          }
+
+          if (btnDesktop) {
+            btnDesktop.addEventListener('click', function () {
+              applyViewMode('desktop');
+            });
+          }
+          if (btnMobile) {
+            btnMobile.addEventListener('click', function () {
+              applyViewMode('mobile');
+            });
+          }
+        }
+
+        function renderTreatments() {
+          const grid = document.getElementById('treatments-grid');
+          const countEl = document.getElementById('results-count');
+          const emptyState = document.getElementById('empty-treatments');
+          const compactBtn = document.getElementById('toggle-compact-treatments');
+          if (!grid || !countEl || !emptyState) return;
+
+          const normalizedQuery = searchQuery.trim().toLowerCase();
+
+          const filtered = TREATMENTS.filter(function (item) {
+            const matchesCategory = activeCategory === 'all' || item.category === activeCategory;
+            if (!matchesCategory) return false;
+            if (!normalizedQuery) return true;
+
+            const haystack = [
+              item.name,
+              item.badge,
+              item.shortDesc,
+              item.about,
+              item.warranty,
+              ...(item.benefits || [])
+            ].join(' ').toLowerCase();
+
+            return haystack.includes(normalizedQuery);
+          });
+
+          const shouldLimit = compactTreatmentsView && !normalizedQuery && filtered.length > 6;
+          const visibleItems = shouldLimit ? filtered.slice(0, 6) : filtered;
+
+          countEl.textContent = shouldLimit
+            ? 'Showing top ' + visibleItems.length + ' of ' + filtered.length + ' treatments (all 29 available)'
+            : 'Showing ' + filtered.length + ' of ' + TREATMENTS.length + ' treatments';
+
+          if (compactBtn) {
+            if (filtered.length > 6 && !normalizedQuery) {
+              compactBtn.classList.remove('hidden');
+              compactBtn.textContent = compactTreatmentsView
+                ? 'Show All ' + filtered.length
+                : 'Compact View (6)';
+            } else {
+              compactBtn.classList.add('hidden');
+            }
+          }
+
+          if (filtered.length === 0) {
+            grid.innerHTML = '';
+            emptyState.classList.remove('hidden');
+            return;
+          }
+
+          emptyState.classList.add('hidden');
+
+          grid.innerHTML = visibleItems.map(function (item) {
+            return (
+              '<article class="bg-purewhite rounded-2xl p-5 border border-stone-200 surface-card flex flex-col justify-between min-w-0">' +
+                '<div class="min-w-0">' +
+                  '<div class="flex items-center justify-between gap-2 mb-3">' +
+                    '<span class="text-xs font-semibold text-sage-700 bg-sage-100 border border-sage-200 px-3 py-1 rounded-full">' + escapeHtml(item.badge) + '</span>' +
+                    '<span class="text-xs font-semibold text-slate-600 tabular-nums-clean shrink-0">#' + String(item.id).padStart(2, '0') + '</span>' +
+                  '</div>' +
+                  '<h3 class="text-base sm:text-xl font-bold text-charcoal leading-snug single-line-heading">' + escapeHtml(item.name) + '</h3>' +
+                  '<p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed compact-box-text">' + escapeHtml(item.shortDesc) + '</p>' +
+                '</div>' +
+                '<div class="mt-4 pt-3.5 border-t border-stone-200 flex items-center justify-between gap-2">' +
+                  '<span class="text-xs font-semibold text-sand-700 truncate">' + escapeHtml(item.warranty) + '</span>' +
+                  '<button type="button" data-treatment-id="' + item.id + '" class="open-treatment-btn text-xs sm:text-sm font-semibold text-sage-600 hover:text-sage-700 inline-flex items-center gap-1 shrink-0 py-1">' +
+                    '<span>Details</span>' +
+                    '<span aria-hidden="true">→</span>' +
+                  '</button>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('');
+
+          grid.querySelectorAll('.open-treatment-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const id = Number(btn.getAttribute('data-treatment-id'));
+              openTreatmentDrawer(id);
+            });
+          });
+        }
+
+        function openTreatmentDrawer(id) {
+          const item = TREATMENTS.find(function (t) { return t.id === id; });
+          if (!item) return;
+
+          const drawer = document.getElementById('treatment-drawer');
+          const backdrop = document.getElementById('drawer-backdrop');
+          if (!drawer || !backdrop) return;
+
+          const badgeEl = document.getElementById('drawer-badge');
+          const titleEl = document.getElementById('drawer-title');
+          const durationEl = document.getElementById('drawer-duration');
+          const warrantyEl = document.getElementById('drawer-warranty');
+          const aboutEl = document.getElementById('drawer-about');
+          const benefitsEl = document.getElementById('drawer-benefits');
+          const stepsEl = document.getElementById('drawer-steps');
+          const waLinkEl = document.getElementById('drawer-wa-link');
+
+          if (badgeEl) badgeEl.textContent = item.badge + ' • Procedure #' + String(item.id).padStart(2, '0');
+          if (titleEl) titleEl.textContent = item.name;
+          if (durationEl) durationEl.textContent = item.duration;
+          if (warrantyEl) warrantyEl.textContent = item.warranty;
+          if (aboutEl) aboutEl.textContent = item.about;
+
+          if (benefitsEl) {
+            benefitsEl.innerHTML = (item.benefits || []).map(function (b) {
+              return '<li class="flex items-start gap-2.5 text-sm text-slate-700"><span class="w-2 h-2 rounded-full bg-sage-600 mt-1.5 shrink-0"></span><span>' + escapeHtml(b) + '</span></li>';
+            }).join('');
+          }
+
+          if (stepsEl) {
+            stepsEl.innerHTML = (item.steps || []).map(function (s, idx) {
+              return '<li class="flex items-start gap-3 text-sm text-slate-700"><span class="w-6 h-6 rounded-full bg-sage-100 border border-sage-200 text-sage-700 text-xs font-bold flex items-center justify-center shrink-0 tabular-nums-clean">' + (idx + 1) + '</span><span>' + escapeHtml(s) + '</span></li>';
+            }).join('');
+          }
+
+          if (waLinkEl) {
+            waLinkEl.href = buildWhatsAppUrl('Hello Dental Clinic (' + DISPLAY_PHONE + '), I would like to book a consultation or ask about "' + item.name + '".');
+          }
+
+          backdrop.classList.remove('hidden');
+          drawer.classList.remove('translate-x-full');
+          drawer.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('overflow-hidden');
+        }
+
+        function closeTreatmentDrawer() {
+          const drawer = document.getElementById('treatment-drawer');
+          const backdrop = document.getElementById('drawer-backdrop');
+          if (!drawer || !backdrop) return;
+
+          drawer.classList.add('translate-x-full');
+          drawer.setAttribute('aria-hidden', 'true');
+          backdrop.classList.add('hidden');
+          document.body.classList.remove('overflow-hidden');
+        }
+
+        function initCategoryFiltersAndSearch() {
+          const tabs = document.querySelectorAll('.category-tab');
+          const searchInput = document.getElementById('treatment-search');
+          const resetBtn = document.getElementById('reset-filters-btn');
+          const compactBtn = document.getElementById('toggle-compact-treatments');
+
+          tabs.forEach(function (tab) {
+            tab.addEventListener('click', function () {
+              activeCategory = tab.getAttribute('data-category') || 'all';
+              tabs.forEach(function (t) {
+                const isSelected = t === tab;
+                t.setAttribute('aria-selected', String(isSelected));
+                t.className = isSelected
+                  ? 'category-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-sage-600 text-purewhite transition'
+                  : 'category-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-alabaster text-slate-700 border border-stone-200 hover:bg-stone-100 transition';
+              });
+              renderTreatments();
+            });
+          });
+
+          if (searchInput) {
+            searchInput.addEventListener('input', function (e) {
+              searchQuery = e.target.value || '';
+              renderTreatments();
+            });
+          }
+
+          if (resetBtn) {
+            resetBtn.addEventListener('click', function () {
+              activeCategory = 'all';
+              searchQuery = '';
+              compactTreatmentsView = true;
+              if (searchInput) searchInput.value = '';
+              tabs.forEach(function (t) {
+                const isAll = t.getAttribute('data-category') === 'all';
+                t.setAttribute('aria-selected', String(isAll));
+                t.className = isAll
+                  ? 'category-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-sage-600 text-purewhite transition'
+                  : 'category-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-alabaster text-slate-700 border border-stone-200 hover:bg-stone-100 transition';
+              });
+              renderTreatments();
+            });
+          }
+
+          if (compactBtn) {
+            compactBtn.addEventListener('click', function () {
+              compactTreatmentsView = !compactTreatmentsView;
+              renderTreatments();
+            });
+          }
+
+          const closeBtn = document.getElementById('close-drawer-btn');
+          const backdrop = document.getElementById('drawer-backdrop');
+          if (closeBtn) closeBtn.addEventListener('click', closeTreatmentDrawer);
+          if (backdrop) backdrop.addEventListener('click', closeTreatmentDrawer);
+
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+              closeTreatmentDrawer();
+              closeMobileMenu();
+            }
+          });
+        }
+
+        function renderFaq() {
+          const list = document.getElementById('faq-list');
+          if (!list) return;
+
+          list.innerHTML = FAQS.map(function (item, idx) {
+            return (
+              '<div class="bg-alabaster rounded-2xl border border-stone-200 overflow-hidden">' +
+                '<button type="button" aria-expanded="false" aria-controls="faq-panel-' + idx + '" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-stone-100/60 transition">' +
+                  '<span class="font-semibold text-sm sm:text-base text-charcoal">' + escapeHtml(item.q) + '</span>' +
+                  '<span class="faq-icon w-7 h-7 rounded-full bg-purewhite border border-stone-200 text-sage-700 font-bold text-base flex items-center justify-center shrink-0" aria-hidden="true">+</span>' +
+                '</button>' +
+                '<div id="faq-panel-' + idx + '" class="faq-panel hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-stone-200/70 pt-3">' +
+                  escapeHtml(item.a) +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+
+          list.querySelectorAll('.faq-trigger').forEach(function (trigger) {
+            trigger.addEventListener('click', function () {
+              const expanded = trigger.getAttribute('aria-expanded') === 'true';
+              const panelId = trigger.getAttribute('aria-controls');
+              const panel = panelId ? document.getElementById(panelId) : null;
+              const icon = trigger.querySelector('.faq-icon');
+
+              trigger.setAttribute('aria-expanded', String(!expanded));
+              if (panel) panel.classList.toggle('hidden', expanded);
+              if (icon) icon.textContent = expanded ? '+' : '−';
+            });
+          });
+        }
+
+        function initBookingForm() {
+          const form = document.getElementById('whatsapp-booking-form');
+          const feedback = document.getElementById('form-feedback');
+          if (!form) return;
+
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const nameEl = document.getElementById('patient-name');
+            const phoneEl = document.getElementById('patient-phone');
+            const serviceEl = document.getElementById('patient-service');
+            const notesEl = document.getElementById('patient-notes');
+
+            const name = nameEl ? nameEl.value.trim() : '';
+            const phone = phoneEl ? phoneEl.value.trim() : '';
+            const service = serviceEl ? serviceEl.value : 'General Dental Consultation';
+            const notes = notesEl ? notesEl.value.trim() : '';
+
+            if (!name || !phone) {
+              if (feedback) {
+                feedback.classList.remove('hidden');
+                feedback.className = 'p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900';
+                feedback.textContent = 'Please enter your name and mobile number before sending on WhatsApp.';
+              }
+              return;
+            }
+
+            const msgLines = [
+              'Hello Dental Clinic (' + DISPLAY_PHONE + '), I would like to book an appointment.',
+              'Name: ' + name,
+              'Phone: ' + phone,
+              'Treatment / Concern: ' + service
+            ];
+            if (notes) {
+              msgLines.push('Notes: ' + notes);
+            }
+
+            const url = buildWhatsAppUrl(msgLines.join('\n'));
+
+            if (feedback) {
+              feedback.classList.remove('hidden');
+              feedback.className = 'p-3.5 rounded-xl bg-sage-50 border border-sage-200 text-xs sm:text-sm text-sage-700';
+              feedback.innerHTML = 'Opening WhatsApp to <strong>+919090343421</strong>. If it does not open automatically, <a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" class="underline font-semibold">click here to chat on WhatsApp</a>.';
+            }
+
+            try {
+              window.open(url, '_blank', 'noopener,noreferrer');
+            } catch (err) {
+              window.location.href = url;
+            }
+          });
+        }
+
+        function openMobileMenu() {
+          const drawer = document.getElementById('mobile-menu-drawer');
+          const backdrop = document.getElementById('mobile-menu-backdrop');
+          const toggle = document.getElementById('mobile-menu-toggle');
+          if (drawer) {
+            drawer.classList.remove('hidden');
+            drawer.setAttribute('aria-hidden', 'false');
+          }
+          if (backdrop) backdrop.classList.remove('hidden');
+          if (toggle) toggle.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeMobileMenu() {
+          const drawer = document.getElementById('mobile-menu-drawer');
+          const backdrop = document.getElementById('mobile-menu-backdrop');
+          const toggle = document.getElementById('mobile-menu-toggle');
+          if (drawer) {
+            drawer.classList.add('hidden');
+            drawer.setAttribute('aria-hidden', 'true');
+          }
+          if (backdrop) backdrop.classList.add('hidden');
+          if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        }
+
+        function initMobileMenu() {
+          const toggle = document.getElementById('mobile-menu-toggle');
+          const closeBtn = document.getElementById('close-mobile-menu');
+          const backdrop = document.getElementById('mobile-menu-backdrop');
+          const links = document.querySelectorAll('.mobile-nav-link');
+
+          if (toggle) {
+            toggle.addEventListener('click', function () {
+              const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+              if (isExpanded) closeMobileMenu();
+              else openMobileMenu();
+            });
+          }
+          if (closeBtn) closeBtn.addEventListener('click', closeMobileMenu);
+          if (backdrop) backdrop.addEventListener('click', closeMobileMenu);
+          links.forEach(function (link) {
+            link.addEventListener('click', closeMobileMenu);
+          });
+        }
+
+        function selectWhyPillar(index) {
+          const safeIndex = Math.max(0, Math.min(PILLARS.length - 1, Number(index) || 0));
+          const pillar = PILLARS[safeIndex];
+          if (!pillar) return;
+
+          const pillEl = document.getElementById('why-active-pill');
+          const tagEl = document.getElementById('why-tag');
+          const titleEl = document.getElementById('why-title');
+          const counterEl = document.getElementById('why-counter');
+          const descEl = document.getElementById('why-desc');
+          const imgEl = document.getElementById('why-showcase-img');
+
+          if (pillEl) pillEl.textContent = pillar.pill;
+          if (tagEl) tagEl.textContent = pillar.tag;
+          if (titleEl) titleEl.textContent = pillar.title;
+          if (counterEl) counterEl.textContent = pillar.counter;
+          if (descEl) descEl.textContent = pillar.desc;
+
+          if (imgEl) {
+            imgEl.src = pillar.img;
+            imgEl.alt = pillar.alt;
+            imgEl.style.display = '';
+          }
+
+          const buttons = document.querySelectorAll('.why-pillar');
+          buttons.forEach(function (btn, idx) {
+            const isActive = idx === safeIndex;
+            btn.setAttribute('data-active', String(isActive));
+            btn.className = isActive
+              ? 'why-pillar overflow-hidden w-full text-left p-4 sm:p-5 rounded-2xl bg-purewhite border-2 border-sage-600'
+              : 'why-pillar overflow-hidden w-full text-left p-4 sm:p-5 rounded-2xl bg-alabaster border border-stone-200';
+
+            const numBadge = btn.querySelector('.pillar-num');
+            if (numBadge) {
+              numBadge.className = isActive
+                ? 'pillar-num w-8 h-8 rounded-full bg-sage-600 text-purewhite text-xs font-bold flex items-center justify-center shrink-0 tabular-nums-clean'
+                : 'pillar-num w-8 h-8 rounded-full bg-sage-100 text-sage-700 border border-sage-200 text-xs font-bold flex items-center justify-center shrink-0 tabular-nums-clean';
+            }
+          });
+        }
+
+        function initWhyUs() {
+          const buttons = document.querySelectorAll('.why-pillar');
+          buttons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const idx = Number(btn.getAttribute('data-pillar') || 0);
+              selectWhyPillar(idx);
+            });
+          });
+          selectWhyPillar(0);
+        }
+
+        function initScrollAnimations() {
+          const progressBar = document.getElementById('scroll-progress-bar');
+          const heroVisual = document.getElementById('hero-visual-wrap');
+          const heroBadgeTop = document.getElementById('hero-badge-top');
+          const heroBadgeBottom = document.getElementById('hero-badge-bottom');
+          const revealEls = document.querySelectorAll('.reveal');
+          const statEls = document.querySelectorAll('.stat-counter');
+
+          if ('IntersectionObserver' in window) {
+            const revealObserver = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  revealObserver.unobserve(entry.target);
+                }
+              });
+            }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+            revealEls.forEach(function (el) {
+              revealObserver.observe(el);
+            });
+          } else {
+            revealEls.forEach(function (el) {
+              el.classList.add('is-visible');
+            });
+          }
+
+          function animateCounter(el) {
+            if (el.dataset.animated === 'true') return;
+            el.dataset.animated = 'true';
+
+            const target = parseFloat(el.getAttribute('data-target') || '0');
+            const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+            const prefix = el.getAttribute('data-prefix') || '';
+            const suffix = el.getAttribute('data-suffix') || '';
+            const duration = 900;
+            const start = performance.now();
+
+            function step(now) {
+              const elapsed = now - start;
+              const progress = Math.min(elapsed / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              const current = target * eased;
+
+              const formatted = decimals > 0
+                ? current.toFixed(decimals)
+                : Math.round(current).toLocaleString('en-IN');
+
+              el.textContent = prefix + formatted + suffix;
+              if (progress < 1) {
+                requestAnimationFrame(step);
+              } else {
+                el.textContent = prefix + (decimals > 0 ? target.toFixed(decimals) : Math.round(target).toLocaleString('en-IN')) + suffix;
+              }
+            }
+
+            requestAnimationFrame(step);
+          }
+
+          if ('IntersectionObserver' in window) {
+            const statObserver = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  animateCounter(entry.target);
+                  statObserver.unobserve(entry.target);
+                }
+              });
+            }, { threshold: 0.25 });
+
+            statEls.forEach(function (el) {
+              statObserver.observe(el);
+            });
+          } else {
+            statEls.forEach(animateCounter);
+          }
+
+          let ticking = false;
+          function updateScrollEffects() {
+            ticking = false;
+            const docEl = document.documentElement;
+            const scrollTop = window.scrollY || docEl.scrollTop || 0;
+            const docHeight = Math.max(1, docEl.scrollHeight - window.innerHeight);
+            const ratio = Math.min(1, Math.max(0, scrollTop / docHeight));
+
+            if (progressBar) {
+              progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+            }
+
+            if (heroVisual && window.innerWidth >= 640 && !document.body.classList.contains('mobile-preview-active')) {
+              const heroParallax = Math.min(24, scrollTop * 0.05);
+              heroVisual.style.transform = 'translate3d(0, ' + heroParallax.toFixed(1) + 'px, 0)';
+              if (heroBadgeTop) {
+                heroBadgeTop.style.transform = 'translate3d(0, ' + (-heroParallax * 0.35).toFixed(1) + 'px, 0)';
+              }
+              if (heroBadgeBottom) {
+                heroBadgeBottom.style.transform = 'translate3d(0, ' + (-heroParallax * 0.22).toFixed(1) + 'px, 0)';
+              }
+            } else if (heroVisual) {
+              heroVisual.style.transform = '';
+              if (heroBadgeTop) heroBadgeTop.style.transform = '';
+              if (heroBadgeBottom) heroBadgeBottom.style.transform = '';
+            }
+          }
+
+          window.addEventListener('scroll', function () {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(updateScrollEffects);
+            }
+          }, { passive: true });
+
+          updateScrollEffects();
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+          try { initViewportSwitcher(); } catch (e) {}
+          try { initMobileMenu(); } catch (e) {}
+          try { initWhyUs(); } catch (e) {}
+          try { initCategoryFiltersAndSearch(); } catch (e) {}
+          try { renderTreatments(); } catch (e) {}
+          try { renderFaq(); } catch (e) {}
+          try { initBookingForm(); } catch (e) {}
+          try { initScrollAnimations(); } catch (e) {}
+        });
+      } catch (fatalErr) {}
+    })();
+  </script>
+</body>
+</html>
